@@ -17,4 +17,10 @@ Remote — соседний локальный каталог wine-quality-dvc-r
 
 ## Скриншоты
 
-Скриншоты пока не приложены. Перед сдачей добавить 3 настоящих снимка терминала: (1) dvc dag и remote list; (2) dvc status; (3) запуск scripts/verify_versions.py с результатами обеих версий. Текстовые логи выше позволяют проверить результаты, но не заменяют требуемые скриншоты.
+![Граф пайплайна и remote](screenshots/hw-2-dag-remote.png)
+
+![Загрузка и подготовка данных](screenshots/hw-2-repro.png)
+
+![Отправка данных и состояние DVC](screenshots/hw-2-status.png)
+
+![Восстановление двух версий](screenshots/hw-2-restoration.png)
