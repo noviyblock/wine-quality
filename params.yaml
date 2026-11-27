@@ -1,2 +1,2 @@
 prepare:
-  drop_duplicates: false
+  drop_duplicates: true

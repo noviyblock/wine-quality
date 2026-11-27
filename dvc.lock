@@ -29,10 +29,10 @@ stages:
       size: 779
     params:
       params.yaml:
-        prepare.drop_duplicates: false
+        prepare.drop_duplicates: true
     outs:
     - path: data/processed
       hash: md5
-      md5: b8c5b8186de7eda2de9db730d050c0bc.dir
-      size: 84219
+      md5: 4b338a2374d00bc6b0ccf2b41250789f.dir
+      size: 71584
       nfiles: 2
