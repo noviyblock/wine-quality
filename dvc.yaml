@@ -1,0 +1,17 @@
+stages:
+  get_data:
+    cmd: python -m src.get_data
+    deps:
+      - src/get_data.py
+      - uv.lock
+    outs:
+      - data/raw/winequality-red.csv
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - src/prepare.py
+      - data/raw/winequality-red.csv
+    params:
+      - prepare.drop_duplicates
+    outs:
+      - data/processed

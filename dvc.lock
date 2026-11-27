@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: python -m src.get_data
+    deps:
+    - path: src/get_data.py
+      hash: md5
+      md5: 6bd7624c3d5bc76c5e88ae4c353ac9c1
+      size: 1030
+    - path: uv.lock
+      hash: md5
+      md5: 49d7636536ab8f8a753638b2e15a5256
+      size: 368027
+    outs:
+    - path: data/raw/winequality-red.csv
+      hash: md5
+      md5: 2daeecee174368f8a33b82c8cccae3a5
+      size: 84199
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/winequality-red.csv
+      hash: md5
+      md5: 2daeecee174368f8a33b82c8cccae3a5
+      size: 84199
+    - path: src/prepare.py
+      hash: md5
+      md5: e3c33a195307f3a93b93637f26403f8c
+      size: 779
+    params:
+      params.yaml:
+        prepare.drop_duplicates: false
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: b8c5b8186de7eda2de9db730d050c0bc.dir
+      size: 84219
+      nfiles: 2

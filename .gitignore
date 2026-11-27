@@ -2,8 +2,11 @@
 __pycache__/
 *.py[cod]
 .ruff_cache/
-data/
+data/raw/
+data/processed/
 artifacts/
 .env
 .env.*
 .DS_Store
+
+.dvc-remote/
