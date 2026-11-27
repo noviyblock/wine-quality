@@ -1,0 +1,19 @@
+$ git clone --quiet --branch data-v1 /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality /var/folders/1c/f5401cyj43x_4h88mgjg7g600000gn/T/wine-restore-pg2nqabg/repo
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc remote modify --local local url /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality-dvc-remote
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc pull
+A       data/processed/
+A       data/raw/winequality-red.csv
+4 files fetched and 3 files added
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc status
+Data and pipelines are up to date.
+data-v1 {"input_rows": 1599, "output_rows": 1599, "drop_duplicates": false} sha256=beeb42e13e74d1cabcdf3f1d7fe5a3c6ce9cabe6a2ab84a564f6bc0cdd5aea26
+$ git clone --quiet --branch data-v2 /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality /var/folders/1c/f5401cyj43x_4h88mgjg7g600000gn/T/wine-restore-t6zpofmc/repo
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc remote modify --local local url /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality-dvc-remote
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc pull
+A       data/processed/
+A       data/raw/winequality-red.csv
+4 files fetched and 3 files added
+$ /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality/.venv/bin/dvc status
+Data and pipelines are up to date.
+data-v2 {"input_rows": 1599, "output_rows": 1359, "drop_duplicates": true} sha256=97e85fa2e92264f28f0a944049d9df1a9f0765957d59ec787868ce55140ede10
+PASS: both versions restored from remote into empty caches

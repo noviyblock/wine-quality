@@ -1,0 +1,2 @@
+local   /Users/admin/Desktop/AI-TALENT-HUB/ML Eng Prac/wine-quality-dvc-remote  
+(default)

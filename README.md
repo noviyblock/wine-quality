@@ -39,3 +39,38 @@ python -c "from pathlib import Path; Path('src/lint_probe.py').unlink()"
 ```
 
 На временном файле ожидается ошибка F401; после его удаления обычные проверки должны проходить.
+
+## ДЗ 2: DVC
+
+```bash
+uv sync --locked
+uv run dvc repro
+uv run dvc dag
+uv run dvc status
+uv run dvc push
+```
+
+DAG: get_data → prepare. Исходный CSV и каталог data/processed — DVC outputs. Версия v1 сохраняет все строки, v2 удаляет полные дубликаты. Параметр prepare.drop_duplicates находится в params.yaml; хеши результатов — в dvc.lock. Обучение из ДЗ 1 по-прежнему использует исходный CSV.
+
+Remote local настроен на соседний каталог ../wine-quality-dvc-remote. Это локальное хранилище, оно не отправляется на GitHub. Для восстановления на другом компьютере нужен доступ к этому каталогу или его копии; иначе данные можно заново получить через dvc repro. Путь можно переопределить без изменения Git: `uv run dvc remote modify --local local url /path/to/storage`.
+
+Переключение версий (при чистом Git):
+
+```bash
+git switch --detach data-v1
+uv run dvc pull
+cat data/processed/summary.json
+git switch --detach data-v2
+uv run dvc pull
+cat data/processed/summary.json
+git switch main
+uv run dvc checkout
+```
+
+Проверка восстановления обеих версий в свежих клонах без кэша:
+
+```bash
+uv run python scripts/verify_versions.py
+```
+
+Скрипт использует существующий локальный remote. При подготовке нового remote сначала выполните dvc push для каждого тега. Тег сдачи: hw-2.

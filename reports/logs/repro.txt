@@ -1,0 +1,8 @@
+Running stage 'get_data':
+> python -m src.get_data
+Downloaded and validated data/raw/winequality-red.csv: (1599, 12)
+
+Running stage 'prepare':
+> python -m src.prepare
+{"input_rows": 1599, "output_rows": 1359, "drop_duplicates": true}
+Use `dvc push` to send your updates to remote storage.
